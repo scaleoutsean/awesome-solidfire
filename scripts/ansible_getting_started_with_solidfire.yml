@@ -1,15 +1,16 @@
-# install python3 and pip
+# install python3, pip
 # $ sudo apt-get install python3 python3-pip
 # force Python 3 if necessary
 # $ export ANSIBLE_PYTHON_INTERPRETER=/usr/bin/python3
 # $ pip3 install --user solidfire-sdk-python
 # fix and refresh $PATH if necessary
-# purposes of this demo is to show basic volume ops and remind that 
-#  Ansible users must ensure uniqueness of Volume Names
+# Ansible Core 2.20 users, check out https://github.com/scaleoutsean/netapp.solidfire/
+# Purposes of this demo is to show basic volume ops and remind that 
+# Ansible users must ensure uniqueness of Volume Names
 # also see:
-#  https://docs.ansible.com/ansible/latest/reference_appendices/faq.html#keep-secret-data
-# a better approach is to work with Volume IDs - see SolidFire Provider for Terraform
-#  or just use PowerShell or Python SDK 
+# https://docs.ansible.com/ansible/latest/reference_appendices/faq.html#keep-secret-data
+# Better approach is to work with Volume IDs - see SolidFire Provider for Terraform
+# or just use PowerShell or Python SDK 
 
 - name: Create new volume and change properties of existing volume
   hosts: localhost 
