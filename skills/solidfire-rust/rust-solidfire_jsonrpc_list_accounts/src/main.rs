@@ -1,6 +1,6 @@
 use config::Config;
 use reqwest::blocking::Client;
-use reqwest::header::{HeaderMap, HeaderValue, CONTENT_TYPE};
+use reqwest::header::{CONTENT_TYPE, HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use std::error::Error;
 
@@ -43,11 +43,12 @@ struct ListAccountsResult {
 
 #[derive(Deserialize, Debug)]
 struct JsonRpcResponse {
-    id: u32,
+    #[serde(rename = "id")]
+    _id: u32,
     result: ListAccountsResult,
 }
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn Error>> {
     let settings: Settings = Config::builder()
         .add_source(config::File::with_name("Config"))
         .build()?
