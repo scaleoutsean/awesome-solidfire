@@ -1,0 +1,38 @@
+namespace solidfire_list_accounts
+
+test "configuration refuses to send credentials over HTTP" {
+    let message = try {
+        let config = parse_config("url = 'http://localhost/json-rpc/12.5/'\nuser = 'fixture'\npass = 'test'\n")?
+        "unexpectedly accepted ${config.url}"
+    } catch {
+        Error { message } => message,
+    }
+    assert message == "Config.toml 'url' must start with https://"
+}
+
+test "the ListAccounts request uses the Element wire names" {
+    let body = std.json.encode(Request {})
+    let request = std.json.Cursor.new(body)
+    assert request.field("method")?.as_str()? == "ListAccounts"
+    assert request.field("id")?.as_u64()? == 1
+    assert !request.field("params")?.field("includeStorageContainers")?.as_bool()?
+}
+
+test "accounts preserve populated, empty, unavailable, and missing volume lists" {
+    let accounts = decode_reply(r#"{"id":1,"result":{"accounts":[{"accountID":1,"username":"demo","status":"active","volumes":[10,11],"attributes":{}},{"accountID":2,"username":"empty","status":"active","volumes":[]},{"accountID":3,"username":"omitted","status":"locked"},{"accountID":4,"username":"unavailable","status":"locked","volumes":null}]}}"#)?
+    assert accounts.len() == 4
+    assert format_account(accounts[0]) == "Account: demo (ID: 1)\n  Status: active\n  Volumes: Some([10, 11])\n\n"
+    assert format_account(accounts[1]).contains("Volumes: Some([])")
+    assert format_account(accounts[2]).contains("Volumes: None")
+    assert format_account(accounts[3]).contains("Volumes: None")
+}
+
+test "an Element error is reported even with a valid JSON-RPC envelope" {
+    let message = try {
+        let accounts = decode_reply(r#"{"id":1,"error":{"code":500,"message":"Permission denied","name":"xNotAuthorized"}}"#)?
+        "unexpectedly decoded ${accounts.len()} accounts"
+    } catch {
+        Error { message } => message,
+    }
+    assert message == "JSON-RPC error 500: Permission denied"
+}

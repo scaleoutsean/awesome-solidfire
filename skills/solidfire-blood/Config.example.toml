@@ -1,0 +1,4 @@
+url = "https://solidfire.example.com/json-rpc/12.5/"
+user = "admin"
+pass = "replace-me"
+# ca_cert = "cluster-ca.pem"

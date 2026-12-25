@@ -9,3 +9,4 @@
 - .NET: [SolidFire WAC Gateway](https://github.com/scaleoutsean/solidfire-wac-gateway-client) and [SolidFire WAC Extension](https://github.com/scaleoutsean/solidfire-wac-extension).
 - TypeScript and JavaScript: see [SolidFire MCP Server](https://github.com/scaleoutsean/solidfire-mcp-server).
 - Rust: an example may be found [here](./solidfire-rust/).
+- Blood: The [ListAccounts example](./solidfire-blood/) uses curl for HTTPS while Blood's TLS is in pre-alpha.

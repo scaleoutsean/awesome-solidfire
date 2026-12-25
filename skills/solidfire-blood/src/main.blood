@@ -1,0 +1,179 @@
+namespace solidfire_list_accounts
+
+priv const REQUEST_ID: u32 = 1
+
+priv struct Config {
+    priv url: str,
+    priv user: str,
+    priv pass: str,
+    priv ca_cert: Option<str>,
+}
+
+priv struct Error {
+    priv message: str,
+}
+
+@derive(std.Json)
+priv struct Request {
+    priv method: str = "ListAccounts",
+    priv params: Params = Params {},
+    priv id: u32 = REQUEST_ID,
+}
+
+@derive(Copy, std.Json)
+priv struct Params {
+    @std.Json(rename: "includeStorageContainers")
+    priv include_storage_containers: bool = false,
+}
+
+@derive(std.Json)
+priv struct Account {
+    @std.Json(rename: "accountID")
+    priv id: u32,
+    priv username: str,
+    priv status: str,
+    priv volumes: Option<Vec<u32>>,
+}
+
+@derive(std.Json)
+priv struct Accounts {
+    priv accounts: Vec<Account>,
+}
+
+@derive(std.Json)
+priv struct RpcError {
+    priv code: i64,
+    priv message: str,
+}
+
+@derive(std.Json)
+priv struct Reply {
+    priv id: u32,
+    priv result: Option<Accounts>,
+    priv error: Option<RpcError>,
+}
+
+priv fn parse_config(text: str) -> Config fails { Error } {
+    let doc = toml.parse(text) catch {
+        toml.Error { .. } => fail Error { message: "Config.toml is not valid TOML" },
+    }
+    let .Some(url) = doc.get_str("url") else {
+        fail Error { message: "Config.toml needs a string 'url'" }
+    }
+    let .Some(user) = doc.get_str("user") else {
+        fail Error { message: "Config.toml needs a string 'user'" }
+    }
+    let .Some(pass) = doc.get_str("pass") else {
+        fail Error { message: "Config.toml needs a string 'pass'" }
+    }
+    if !url.starts_with("https://") {
+        fail Error { message: "Config.toml 'url' must start with https://" }
+    }
+    if user.contains(":") {
+        fail Error { message: "Config.toml 'user' cannot contain a colon" }
+    }
+    let ca_cert = doc.get_str("ca_cert")
+    if doc.get("ca_cert").is_some() && ca_cert.is_none() {
+        fail Error { message: "Config.toml 'ca_cert' must be a string" }
+    }
+    Config { url, user, pass, ca_cert }
+}
+
+priv fn fetch(config: Config) -> str needs { std.sys.Process } fails { std.sys.IoError, Error } {
+    let cmd = std.sys.command("curl")
+    let request = std.json.encode(Request {})
+    let args: Vec<str> = [
+        "--disable", "--silent", "--show-error", "--globoff", "--proto", "=https",
+        "--connect-timeout", "10", "--max-time", "30", "--max-filesize", "8388608",
+        "--header", "@-", "--header", "Content-Type: application/json",
+        "--data-binary", request, "--write-out", "\n%{http_code}",
+        "--url", config.url.clone(),
+    ]
+    for arg in args {
+        std.sys.arg(mut cmd, arg)
+    }
+    if config.ca_cert is .Some(path) {
+        std.sys.arg(mut cmd, "--cacert")
+        std.sys.arg(mut cmd, path)
+    }
+
+    // Pass the Authorization header over stdin, not in curl's process arguments.
+    let credentials = std.bytes.of_str("${config.user}:${config.pass}")
+    let token = std.enc.base64_str(credentials, .Standard)
+    let child = std.sys.spawn_stdin(cmd)?
+    child.write_all("Authorization: Basic $token\n") catch {
+        std.sys.IoError { .. } => {
+            std.sys.PipeChild.abort(move child)
+            fail Error { message: "Could not send the Authorization header to curl" }
+        },
+    }
+    let output = std.sys.PipeChild.close(move child)?
+    if !(output.status is .Code { code: 0 }) {
+        let detail = output.stderr.trim()
+        let status = std.text.show(output.status)
+        fail Error { message: "curl failed ($status): $detail" }
+    }
+    if output.stdout.len() < 4 {
+        fail Error { message: "curl did not report an HTTP status" }
+    }
+    let body_end = output.stdout.len() - 4
+    let status = output.stdout[(body_end + 1)..output.stdout.len()]
+    if !status.starts_with("2") {
+        fail Error { message: "HTTP error: $status" }
+    }
+    output.stdout[0..body_end].clone()
+}
+
+priv fn decode_reply(body: str) -> Vec<Account> fails { Error } {
+    let reply = std.json.decode<Reply>(body) catch {
+        std.json.Bad { .. } => fail Error { message: "Invalid ListAccounts JSON response" },
+    }
+    if reply.id != REQUEST_ID {
+        fail Error { message: "Unexpected JSON-RPC response ID: ${reply.id}" }
+    }
+    if reply.error is .Some(error) {
+        fail Error { message: "JSON-RPC error ${error.code}: ${error.message}" }
+    }
+    let .Some(result) = reply.result else {
+        fail Error { message: "ListAccounts response has no result" }
+    }
+    result.accounts
+}
+
+priv fn format_account(account: Account) -> str {
+    let volumes = match account.volumes {
+        .Some(ids) => "Some(${std.text.show(ids)})",
+        .None => "None",
+    }
+    "Account: ${account.username} (ID: ${account.id})\n  Status: ${account.status}\n  Volumes: $volumes\n\n"
+}
+
+priv fn run() needs { std.sys.Fs, std.sys.Process, std.sys.Stdio } fails { Error, std.sys.IoError } {
+    let text = std.sys.Fs.read_text("Config.toml") catch {
+        std.sys.IoError { .. } => fail Error { message: "Cannot read Config.toml; copy Config.example.toml first" },
+        std.Malformed { .. } => fail Error { message: "Config.toml is not UTF-8" },
+    }
+    let config = parse_config(text)?
+    let body = fetch(config)?
+    for account in decode_reply(body)? {
+        std.sys.Stdio.write_out(format_account(account))?
+    }
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.SystemFs, std.sys.SystemProcess, std.sys.SystemStdio } {
+        try {
+            run()?
+            0
+        } catch {
+            Error { message } => {
+                std.sys.Stdio.eprintln(message)
+                1
+            },
+            std.sys.IoError { .. } => {
+                std.sys.Stdio.eprintln("I/O error running curl or writing output")
+                1
+            },
+        }
+    }
+}

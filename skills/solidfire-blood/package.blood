@@ -1,0 +1,7 @@
+Package {
+    name: "solidfire-list-accounts"
+    toolchain: "0.0.23"
+    src: "src"
+    entry: "solidfire_list_accounts.main"
+    deps: [Dep { name: "toml", source: .Blood }]
+}
