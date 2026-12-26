@@ -53,3 +53,11 @@ There is no AI endpoint, and only supported binding errors trigger feedback.
 
 Run `Disable-SolidFireFeedback` to unregister the provider and remove its key
 binding.
+
+## Alternative approach
+
+Encouraged by this feature, I updated [SolidFire MCP Server](https://github.com/scaleoutsean/solidfire-mcp-server) to better work for this use case (in v1.4.0). While it's richer, due to the sensitivity of this approach, it requires `stdio` which our default approach does not.
+
+If you're interested, consider the `stdio` version [SolidFireFeedback-stdio.psm1](./SolidFireFeedback-stdio.psm1).
+
+The advanced script uses both: HTTP for the catalog and a locally spawned stdio server for fuzzy matching. Users don’t need to start that server themselves, but they do need Node, the built MCP server and its dependencies installed locally. You could install SolidFire MCP Server in a sandbox, if you wanted extra security.
