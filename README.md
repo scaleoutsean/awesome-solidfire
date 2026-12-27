@@ -129,22 +129,32 @@
 - Availability Zone-like data partitioning for rack, floor, campus environments (SolidFire Protection Domains)
 - Can be merged into or serve as a base for NetApp HCI - add two or more NetApp HCI compute nodes and convert your SolidFire cluster into NetApp HCI
 
-This animation shows some key (storage-, not performance-related) concepts:
+This diagram shows how a SolidFire cluster scales, refreshes hardware, and handles a rack failure:
 
-- start with 4 or more nodes and expand with 1 or or more at once
+- start with 4 or more nodes and expand with 1 or more at once
 - shrink the cluster by removing old nodes
-- with Protection Domains (PDs), the failure of Rack 3 shown in animation doesn't cause downtime
-- the way PDs, and SolidFire in general, works there are no RAID groups and all blocks are spread across the cluster (replicated twice, and balanced among multiple nodes and PDs, if the latter are available)
+- with Protection Domains (PDs), surviving copies in other racks keep data available when Rack 3 fails
+- instead of RAID groups, SolidFire spreads two copies of each block across nodes and, when configured, across Protection Domains
 
-![SolidFire scale out, rebalancing and h/w refresh](/images/solidfire-scale-out-refresh.svg)
+![Four stages of SolidFire scale-out, block rebalancing, node retirement, and rack failure](/images/solidfire-scale-out-refresh.svg)
 
-Volume placement considers both performance and capacity utilization:
+Block data is balanced across all storage nodes, but each node can serve a different mix of active volumes:
 
 - Volume placement depends on storage QoS settings, performance utilization, volume fullness and other factors
+- For each node, total used capacity of its active volumes stays below its metadata capacity, and the sum of their Minimum QoS settings (Min IOPS) stays below the node's maximum performance
 - Volume rebalancing happens transparently as these settings and conditions change - volumes get fuller or emptier, storage QoS settings get adjusted up or down, etc.
 - As new hosts and volumes come online, they are placed optimally considering volume QoS settings and capacity and performance utilization of volumes
 
-![SolidFire performance and metadata rebalancing](/images/solidfire-perf-and-md-rebalancing.svg)
+![Evenly spread block data and different active volume mixes, with metadata and Minimum QoS headroom on each node](/images/solidfire-perf-and-md-rebalancing.svg)
+
+SolidFire clusters with six or more nodes can use Protection Domains, by spreading nodes across racks, rows, floors or campus buildings:
+
+- Designate protection domains
+- For each volume, SolidFire will mirror metadata to a node in a different domain
+- Each data block is stored as usual (dual copy) with domain anti-affinity for the second copy
+- Note that both copies may be in a protection domain different from where primary metadata service is running. All iSCSI clients must be able to connect to all Solidfire nodes across all Protection domains (single fabric).
+
+![Six SolidFire nodes across three floor-based protection domains share one iSCSI fabric. The example volume's metadata is mirrored from the third floor to the second; its example block has one copy each on the second and first floors.](/images/solidfire-protection-domains-and-availability-zones.png)
 
 ## Resources and Solutions
 

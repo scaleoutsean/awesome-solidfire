@@ -1,1 +1,147 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"><rect width="104.56431535269712" height="281.8257261410788" id="3e4a0333-8105-4f6a-a120-0ed5cba33b2b" title="Rack1" transform="matrix(1 0 0 1 71.03734439834022 84.64730290456431)" fill="none" stroke="rgba(12, 0, 0, 1)" stroke-width="4"/><rect width="104.56431535269712" height="281.8257261410788" id="7f164ffb-cf01-41e5-9e5a-98140026dc03" title="Rack2" transform="matrix(1 0 0 1 181.57676348547716 84.64730290456431)" fill="none" stroke="rgba(12, 0, 0, 1)" stroke-width="4"/><rect width="104.56431535269712" height="281.8257261410788" id="6e492682-e0f4-40dc-a6f9-71bdfd5b28bb" title="Rack3" transform="matrix(1 0 0 1 293.1120331950208 84.65145228215768)" fill="none" stroke="rgba(12, 0, 0, 1)" stroke-width="4"/><rect width="104.56431535269712" height="281.8257261410788" id="5e75caaa-200f-4c3d-b0cf-3e63c477e48c" title="Rack4" transform="matrix(1 0 0 1 404.3973029045642 84.65145228215768)" fill="none" stroke="rgba(12, 0, 0, 1)" stroke-width="4"/><rect width="103.56846473029043" height="20.91286277770996" id="0ed5adec-6ed1-4982-9c26-160b36f57f42" title="SN1" transform="matrix(1 0 0 1 71.29149377593365 344.31431535269707)" fill="rgba(204, 31, 38, 1)" stroke="rgba(12, 0, 0, 1)" stroke-width="4"/><rect width="103.56846473029043" height="20.91286277770996" id="68f01af1-de15-440a-8070-96a3363c8c9c" title="SN5" transform="matrix(1 0 0 1 72.04149377593365 345.06431535269707)" fill="rgba(204, 31, 38, 1)" stroke="rgba(12, 0, 0, 1)" stroke-width="4"><animateTransform attributeName="transform" type="translate" from="0 0" to="0 0" calcMode="discrete" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/><animateMotion path="M 72.041493775934 345.064315352697 L 72.041493775934 321.064315352697 L 71.291493775934 320.814315352697 L 71.291493775934 320.814315352697 L 71.291493775934 320.814315352697" calcMode="linear" keyTimes="0;0.05;0.35;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite" additive="sum" keyPoints="0;0.968110074367;1;1;1"/></rect><rect width="103.56846473029043" height="20.91286277770996" id="97c27a81-6b76-41d9-af0c-1ffbad1e7f43" title="CN1" transform="matrix(1 0 0 1 182.52742727976988 116.05152762891191)" fill="rgba(0, 0, 237, 1)" stroke="rgba(12, 0, 0, 1)" stroke-width="4"/><rect width="103.56846473029043" height="20.91286277770996" id="3fb5118d-407d-47a5-8e2e-9b9ba30ba3cf" title="CN2" transform="matrix(1 0 0 1 293.4834808585168 115.75164640302341)" opacity="0" fill="rgba(0, 0, 237, 1)" stroke="rgba(12, 0, 0, 1)" stroke-width="4"><animate attributeName="opacity" values="0;0;1;1;1" calcMode="linear" keyTimes="0;0.7;0.7533;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/></rect><rect width="103.56846473029043" height="20.91286277770996" id="343a61f9-1a97-4afb-a325-1076a68d3336" title="SN6" transform="matrix(1 0 0 1 72.04149377593365 345.06431535269707)" fill="rgba(204, 31, 38, 1)" stroke="rgba(12, 0, 0, 1)" stroke-width="4"><animateTransform attributeName="transform" type="translate" from="0 0" to="0 0" calcMode="discrete" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/><animateMotion path="M 72.041493775934 345.064315352697 L 72.041493775934 321.064315352697 L 182.041493775934 320.564315352697 L 182.041493775934 321.064315352697 L 182.041493775934 321.064315352697 L 182.041493775934 321.064315352697" calcMode="linear" keyTimes="0;0.05;0.1;0.35;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite" additive="sum" keyPoints="0;0.178437154138;0.996282559289;1;1;1"/></rect><rect width="103.56846473029043" height="20.91286277770996" id="af5c0cbc-8e71-4a53-8c0f-1fcf512ed897" title="SN7" transform="matrix(1 0 0 1 72.04149377593365 345.06431535269707)" fill="rgba(204, 30, 36, 1)" stroke="rgba(12, 0, 11, 1)" stroke-width="4"><animateTransform attributeName="transform" type="translate" from="0 0" to="0 0" calcMode="discrete" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/><animateMotion path="M 72.041493775934 345.064315352697 L 72.041493775934 321.064315352697 L 182.041493775934 320.564315352697 L 293.041493775934 321.064315352697 L 293.107806275904 320.998002852727 L 293.291493775934 320.814315352697 L 293.291493775934 320.814315352697 L 293.291493775934 320.814315352697 L 293.291493775934 320.814315352697" calcMode="linear" keyTimes="0;0.05;0.1;0.15;0.3;0.35;0.4;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite" additive="sum" keyPoints="0;0.09781712292;0.546150234439;0.998559017689;0.998941238247;1;1;1;1"/><animate attributeName="fill" values="rgba(204, 30, 36, 1);rgba(204, 30, 36, 1);rgba(204, 30, 36, 1);rgba(204, 30, 36, 0.4666666666666667);rgba(204, 30, 36, 0);rgba(204, 31, 36, 0.7686274509803922);rgba(204, 30, 36, 1);rgba(204, 30, 36, 1);rgba(204, 30, 36, 1)" calcMode="linear" keyTimes="0;0.0001;0.4;0.41;0.6033;0.6167;0.65;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/></rect><rect width="103.56846473029043" height="20.91286277770996" id="9efda293-8f9b-4466-a280-e92442569cc5" title="SN2" transform="matrix(1 0 0 1 182.32676348547727 344.3101659751037)" fill="rgba(204, 31, 38, 1)" stroke="rgba(12, 0, 0, 1)" stroke-width="4"/><rect width="103.56846473029043" height="20.91286277770996" id="f60b11b1-9b12-4cb2-89c2-2682adf5739a" title="SN3" transform="matrix(1 0 0 1 293.5767634854773 344.3101659751037)" fill="rgba(204, 31, 38, 1)" stroke="rgba(12, 0, 0, 1)" stroke-width="4"><animate attributeName="fill" values="rgba(204, 31, 38, 1);rgba(204, 31, 38, 1);rgba(204, 31, 38, 1);rgba(204, 30, 36, 0.48627450980392156);rgba(204, 30, 36, 0);rgba(204, 30, 36, 0);rgba(204, 30, 36, 1);rgba(204, 30, 36, 1);rgba(204, 30, 36, 1)" calcMode="linear" keyTimes="0;0.0001;0.4;0.41;0.5;0.6167;0.65;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/></rect><rect width="103.56846473029043" height="20.91286277770996" id="a0dde714-c9cb-468d-8294-e3c27a22bbcf" title="SN4" transform="matrix(1 0 0 1 404.5767634854773 344.3101659751037)" fill="rgba(204, 31, 38, 1)" stroke="rgba(12, 0, 0, 1)" stroke-width="4"><animate attributeName="opacity" values="1;1;1;0;0;0" calcMode="linear" keyTimes="0;0.0001;0.2;0.3;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/></rect><path d="M8 4.5L-7.89711 4.6782L-0.102887 -9.1782L8 4.5Z" id="2c701d6d-0428-47eb-95cb-020230bd6cd1" transform="matrix(1 0 0 1 157.16496163682876 357.91496163682865)" fill="rgba(247, 247, 247, 1)" stroke="rgba(12, 0, 0, 1)" stroke-linejoin="round"/><path d="M7.58365 4.26581L-7.48612 4.43473L-0.0975326 -8.70054L7.58365 4.26581Z" id="8bb4782a-8d99-4a71-8b1c-5ee06b1da885" title="Helix-SN4-Triangle-Block" transform="matrix(1 0 0 1 427.16496163682876 357.41496163682865)" fill="rgba(247, 247, 247, 1)" stroke="rgba(12, 0, 0, 1)" stroke-linejoin="round"><animateTransform attributeName="transform" type="translate" from="0 0" to="0 0" calcMode="discrete" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/><animateMotion path="M 427.164961636829 357.414961636829 L 427.164961636829 357.414961636829 L 427.164961636829 357.414961636829 L 373.664961636829 357.414961636829 L 373.664961636829 357.414961636829 L 259.715759571569 333.791346574519 L 259.715759571569 333.791346574519 L 259.715759571569 333.791346574519" calcMode="linear" keyTimes="0;0.0001;0.25;0.3;0.41;0.55;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite" additive="sum" keyPoints="0;0;0;0.314942590097;0.314942590097;1;1;1"/><animate attributeName="opacity" values="1;1;1;0;1;1;1" calcMode="linear" keyTimes="0;0.0001;0.2;0.25;0.3;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/></path><ellipse cx="0" cy="0" rx="7.375" ry="7.5625" id="316346c3-f108-4405-bcd7-0687e6d1cbef" title="Helix-PD3-Ellipse" transform="matrix(1 0 0 1 307.22474424552456 331.7674232736573)" opacity="0" fill="rgba(247, 247, 247, 1)" stroke="rgba(12, 0, 0, 1)" stroke-linejoin="round"><animateTransform attributeName="transform" type="translate" from="0 0" to="0 0" calcMode="discrete" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/><animateMotion path="M 299.849744245525 322.329923273657 L 299.849744245525 322.329923273657 L 299.849744245525 322.329923273657 L 299.849744245525 322.329923273657 L 79.362670330631 322.329923273657 L 79.362670330631 322.329923273657 L 79.362670330631 322.329923273657" calcMode="linear" keyTimes="0;0.0001;0.25;0.41;0.55;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite" additive="sum" keyPoints="0;0;0;0;1;1;1"/><animateTransform attributeName="transform" type="translate" from="7.375 9.4375" to="7.375 9.4375" calcMode="discrete" additive="sum" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;0;0;1;1;1;1" calcMode="linear" keyTimes="0;0.0001;0.1033;0.2131;0.3033;0.4;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/></ellipse><ellipse cx="0" cy="0" rx="7.375" ry="7.5625" id="276fa2f0-0771-4de3-ad57-ff030b6306cf" title="Helix-PD2-Ellipse" transform="matrix(1 0 0 1 219.72474424552453 354.7674232736573)" opacity="0" fill="rgba(247, 247, 247, 1)" stroke="rgba(12, 0, 0, 1)" stroke-linejoin="round"><animate attributeName="opacity" values="0;0;0;0;1;1;1;1" calcMode="linear" keyTimes="0;0.0001;0.1033;0.2131;0.3033;0.4;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/></ellipse><rect width="14.969226928481135" height="15.058575211759875" id="87ca4b71-da2e-4dd0-9cff-a319292e3024" title="Helix-PD1-Rectangle" transform="matrix(1 0 0 1 118.14316672285351 347.5724152342845)" opacity="0" fill="rgba(252, 252, 252, 1)" stroke="rgba(12, 0, 0, 1)"><animateTransform attributeName="transform" type="translate" from="0 0" to="0 0" calcMode="discrete" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/><animateMotion path="M 114.477804048045 343.996401163953 L 114.477804048045 343.996401163953 L 114.477804048045 343.996401163953 L 322.386065232094 343.996401163953 L 322.386065232094 343.996401163953 L 322.386065232094 343.996401163953" calcMode="linear" keyTimes="0;0.0001;0.65;0.7;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite" additive="sum" keyPoints="0;0;0;1;1;1"/><animateTransform attributeName="transform" type="translate" from="3.665362674808 3.576014070331" to="3.665362674808 3.576014070331" calcMode="discrete" additive="sum" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;1;1" calcMode="linear" keyTimes="0;0.3807;0.6;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/></rect><rect width="13.698057229403503" height="14.642750831431385" id="2fe5e043-10b6-4c4c-bb17-1dc3b2b6be92" title="Helix-PD2-Rectangle" transform="matrix(1 0 0 1 194.58304953093528 324.2595981785711)" opacity="0" fill="rgba(252, 252, 252, 1)" stroke="rgba(12, 0, 0, 1)"><animate attributeName="opacity" values="0;1;1;1;1" calcMode="linear" keyTimes="0;0.38;0.6;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/></rect><path d="M8.15185 1.1988L2.35614 2.30456L1.37893 8.12332L-1.46367 2.95297L-7.29962 3.82169L-3.26074 -0.47952L-5.89035 -5.76139L-0.551573 -3.24933L3.65919 -7.38242L2.91985 -1.52867L8.15185 1.1988Z" id="43569df3-2b07-4165-8baf-ab45b7a21bdc" title="Helix-CN2-Star" transform="matrix(1 0 0 1 320.73559485490216 126.29574880651043)" opacity="0" fill="rgba(255, 255, 255, 1)" stroke="rgba(12, 0, 0, 1)" stroke-miterlimit="1"><animateTransform attributeName="transform" type="translate" from="0 0" to="0 0" calcMode="discrete" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/><animateMotion path="M 320.735594854902 126.29574880651 L 320.735594854902 126.29574880651 L 139.760283190181 330.962409673555 L 139.760283190181 330.962409673555 L 139.760283190181 330.962409673555" calcMode="linear" keyTimes="0;0.8;0.85;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite" additive="sum" keyPoints="0;0;1;1;1"/><animate attributeName="opacity" values="0;0;1;1;1" calcMode="linear" keyTimes="0;0.7533;0.8;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/></path><path d="M7.80202 1.14736L2.25503 2.20566L1.31976 7.77472L-1.40086 2.82624L-6.98637 3.65768L-3.12081 -0.458942L-5.63757 -5.51414L-0.527903 -3.10989L3.50216 -7.06561L2.79455 -1.46307L7.80202 1.14736Z" id="0c8a26d0-b7af-4524-a5dc-fee71be1aed9" title="Helix-CN2-StarReplica" transform="matrix(1 0 0 1 140.42014801604637 332.465248684761)" opacity="0" fill="rgba(255, 255, 255, 1)" stroke="rgba(12, 0, 0, 1)" stroke-miterlimit="1"><animateTransform attributeName="transform" type="translate" from="0 0" to="0 0" calcMode="discrete" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/><animateMotion path="M 140.420148016046 332.465248684761 L 354.544741137188 331.139399810946 L 354.544741137188 331.139399810946 L 354.544741137188 331.139399810946 L 354.544741137188 331.139399810946" calcMode="linear" keyTimes="0;0.85;0.95;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite" additive="sum" keyPoints="0;1;1;1;1"/><animate attributeName="opacity" values="0;0;1;1;1" calcMode="linear" keyTimes="0;0.85;0.88;0.9999;1" begin="0ms" dur="10000ms" fill="freeze" repeatCount="indefinite"/></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="800" height="550" viewBox="0 0 800 550" role="img" aria-labelledby="title desc">
+  <title id="title">SolidFire scale-out, hardware refresh, and rack failure</title>
+  <desc id="desc">Four stages show sample blocks A, B, and C, each with two copies in different rack protection domains. Start with four nodes, add three and rebalance the copies, then retire the old node in Rack 4 after moving its copy to Rack 2. When Rack 3 fails, surviving copies in other racks keep data online.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #162840; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; fill: #285a9e; }
+    .heading { font-size: 27px; font-weight: 750; }
+    .step { font-size: 18px; font-weight: 700; }
+    .number { font-size: 12px; font-weight: 700; fill: #fff; }
+    .caption { font-size: 14px; fill: #415675; }
+    .rack-label { font-size: 13px; font-weight: 650; }
+    .block-label { font-size: 12px; font-weight: 750; }
+  </style>
+  <defs>
+    <g id="frame">
+      <rect width="368" height="191" rx="14" fill="#fff" stroke="#c6d4e4"/>
+      <circle cx="27" cy="26" r="13" fill="#285a9e"/>
+      <g fill="#edf2f8" stroke="#d4deea">
+        <rect x="12" y="73" width="80" height="82" rx="7"/>
+        <rect x="100" y="73" width="80" height="82" rx="7"/>
+        <rect x="188" y="73" width="80" height="82" rx="7"/>
+        <rect x="276" y="73" width="80" height="82" rx="7"/>
+      </g>
+      <g class="rack-label">
+        <text x="52" y="65" text-anchor="middle">Rack 1</text>
+        <text x="140" y="65" text-anchor="middle">Rack 2</text>
+        <text x="228" y="65" text-anchor="middle">Rack 3</text>
+        <text x="316" y="65" text-anchor="middle">Rack 4</text>
+      </g>
+    </g>
+    <g id="node">
+      <rect width="68" height="27" rx="5" fill="#dce8f6" stroke="#8da6c5"/>
+      <path d="M7 11h8m-8 5h8" stroke="#48688f" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="added">
+      <rect width="68" height="27" rx="5" fill="#cff2e9" stroke="#398575"/>
+      <path d="M7 13.5h8m-4-4v8" stroke="#226959" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="offline">
+      <rect width="68" height="27" rx="5" fill="#fbe4e5" stroke="#ad4354" stroke-dasharray="4 2"/>
+      <path d="m30 9.5 8 8m0-8-8 8" stroke="#a02d46" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="a">
+      <rect width="17" height="19" rx="4" fill="#ffdb9a"/>
+      <text x="8.5" y="14" class="block-label" text-anchor="middle">A</text>
+    </g>
+    <g id="b">
+      <rect width="17" height="19" rx="4" fill="#c6d0ff"/>
+      <text x="8.5" y="14" class="block-label" text-anchor="middle">B</text>
+    </g>
+    <g id="c">
+      <rect width="17" height="19" rx="4" fill="#f7cce7"/>
+      <text x="8.5" y="14" class="block-label" text-anchor="middle">C</text>
+    </g>
+  </defs>
+
+  <rect width="800" height="550" rx="18" fill="#f5f8fc"/>
+  <text x="24" y="28" class="eyebrow">SOLIDFIRE / BLOCK STORAGE</text>
+  <text x="24" y="60" class="heading">Scale out, refresh, and ride out a rack failure</text>
+  <text x="24" y="83" class="caption">Each rack is a protection domain. Matching letters are copies of the same sample block.</text>
+
+  <g transform="translate(24 101)">
+    <use xlink:href="#frame"/>
+    <text x="27" y="30" class="number" text-anchor="middle">1</text>
+    <text x="50" y="32" class="step">Start with four nodes</text>
+    <use xlink:href="#node" x="18" y="82"/>
+    <use xlink:href="#node" x="106" y="82"/>
+    <use xlink:href="#node" x="194" y="82"/>
+    <use xlink:href="#node" x="282" y="82"/>
+    <use xlink:href="#a" x="42" y="86"/>
+    <use xlink:href="#c" x="62" y="86"/>
+    <use xlink:href="#b" x="130" y="86"/>
+    <use xlink:href="#b" x="218" y="86"/>
+    <use xlink:href="#c" x="238" y="86"/>
+    <use xlink:href="#a" x="306" y="86"/>
+    <text x="14" y="177" class="caption">Two copies per block, in different racks.</text>
+  </g>
+
+  <g transform="translate(408 101)">
+    <use xlink:href="#frame"/>
+    <text x="27" y="30" class="number" text-anchor="middle">2</text>
+    <text x="50" y="32" class="step">Add three nodes</text>
+    <use xlink:href="#node" x="18" y="82"/>
+    <use xlink:href="#node" x="106" y="82"/>
+    <use xlink:href="#node" x="194" y="82"/>
+    <use xlink:href="#node" x="282" y="82"/>
+    <use xlink:href="#added" x="18" y="118"/>
+    <use xlink:href="#added" x="106" y="118"/>
+    <use xlink:href="#added" x="194" y="118"/>
+    <use xlink:href="#c" x="42" y="86"/>
+    <use xlink:href="#b" x="218" y="86"/>
+    <use xlink:href="#a" x="306" y="86"/>
+    <use xlink:href="#a" x="42" y="122"/>
+    <use xlink:href="#b" x="130" y="122"/>
+    <use xlink:href="#c" x="218" y="122"/>
+    <text x="14" y="177" class="caption">Block copies rebalance onto the new nodes.</text>
+  </g>
+
+  <g transform="translate(24 308)">
+    <use xlink:href="#frame"/>
+    <text x="27" y="30" class="number" text-anchor="middle">3</text>
+    <text x="50" y="32" class="step">Retire an old node</text>
+    <use xlink:href="#node" x="18" y="82"/>
+    <use xlink:href="#node" x="106" y="82"/>
+    <use xlink:href="#node" x="194" y="82"/>
+    <use xlink:href="#added" x="18" y="118"/>
+    <use xlink:href="#added" x="106" y="118"/>
+    <use xlink:href="#added" x="194" y="118"/>
+    <use xlink:href="#c" x="42" y="86"/>
+    <use xlink:href="#b" x="218" y="86"/>
+    <use xlink:href="#a" x="42" y="122"/>
+    <use xlink:href="#b" x="130" y="122"/>
+    <use xlink:href="#a" x="150" y="122"/>
+    <use xlink:href="#c" x="218" y="122"/>
+    <text x="316" y="118" class="rack-label" text-anchor="middle">Empty</text>
+    <text x="14" y="177" class="caption">Copy A moves to Rack 2 before removal.</text>
+  </g>
+
+  <g transform="translate(408 308)">
+    <use xlink:href="#frame"/>
+    <text x="27" y="30" class="number" text-anchor="middle">4</text>
+    <text x="50" y="32" class="step">Rack 3 goes offline</text>
+    <rect x="188" y="73" width="80" height="82" rx="7" fill="#fff2f2" stroke="#d99ca7"/>
+    <use xlink:href="#node" x="18" y="82"/>
+    <use xlink:href="#node" x="106" y="82"/>
+    <use xlink:href="#offline" x="194" y="82"/>
+    <use xlink:href="#added" x="18" y="118"/>
+    <use xlink:href="#added" x="106" y="118"/>
+    <use xlink:href="#offline" x="194" y="118"/>
+    <use xlink:href="#c" x="42" y="86"/>
+    <use xlink:href="#a" x="42" y="122"/>
+    <use xlink:href="#b" x="130" y="122"/>
+    <use xlink:href="#a" x="150" y="122"/>
+    <text x="316" y="118" class="rack-label" text-anchor="middle">Empty</text>
+    <text x="14" y="177" class="caption">Surviving copies keep data online.</text>
+  </g>
+
+  <g transform="translate(24 513)">
+    <use xlink:href="#node"/>
+    <text x="78" y="19" class="caption">Original node</text>
+    <use xlink:href="#added" x="190"/>
+    <text x="268" y="19" class="caption">Added node</text>
+    <use xlink:href="#offline" x="376"/>
+    <text x="454" y="19" class="caption">Offline node</text>
+  </g>
+</svg>
