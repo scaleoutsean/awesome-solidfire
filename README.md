@@ -590,6 +590,7 @@ There are several ways to integrate:
 #### Post-Quantum Cryptography
 
 - This seems unlikely to happen in the product at this point, but there are alternatives:
+  - [PQSS](https://github.com/scaleoutsean/pqss-postquantum-solidfire-santricty) - Post-Quantum SolidFire and SANtricity - Compose stack (can run on other container platforms) - reverse NGINX proxy with TLSv1.3 and ML-KEM - supports not just API but also SolidFire Web UI (proven on 12.5, newer versions can be easily added)
   - [PQ API proxy in Go](https://github.com/scaleoutsean/solidfire-go/tree/master/example/secure-api-proxy) - working skeleton model, best for customization.
   - [PQ API proxy with NGINX](https://blog.scaleoutsean.com/2025/10/10/post-quantum-crypto-proxy-for-solidfire-eseries-api.html) - inject a trusted proxy in between API clients and SolidFire. Commercial and OSS options are available - see the post for more.
   - [WAC Gateway for Active Directory](https://github.com/scaleoutsean/solidfire-wac-gateway) - Windows .NET application server-based authorization and authentication with RBAC - see under API gateways. If you rebuild it with .NET 9, that gives you PQC protection as well.
@@ -634,7 +635,7 @@ Find them in the `scripts` directory in this repo:
 - `kubernetes-trident-solidfire-pvc-to-volume-mapping.py` - map Kubernetes PVCs to NetApp Trident CSI and SolidFire volume IDs (Python). For SolidFire CSI, use the script in Kubefire repository
 - `solidfire-qos-policy-id-to-trident-qos.py in scripts directory` - script sucks out one or more SolidFire QoS Policy IDs and spits them out as Trident Types, ready to copy-paste into your Trident configuration file for `solidfire-san`. Also spits out sample Storage Classes based on the values and policy names. See more [here](https://blog.scaleoutsean.com/2024/06/19/trident-policy-sucker-for-solidfire-backends.html).
 
-Some volume-cloning and backup-to-S3 scripts related to my SolidBackup concept can be found in the [SolidBackup repository](https://www.github.com/scaleoutsean/solidbackup).
+Volume-cloning and backup-to-S3 scripts related to my SolidBackup concept can be found in the [SolidBackup repository](https://www.github.com/scaleoutsean/solidbackup). Since late 2026, a Web app for self-service restores (files, directories or blobs (volume backup images)) is available as well.
 
 ### VMware
 
