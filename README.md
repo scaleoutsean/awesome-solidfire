@@ -319,8 +319,7 @@ SolidFire clusters with six or more nodes can use Protection Domains, by spreadi
     - NFS (on-prem and hybrid cloud, read-only): NetApp ONTAP Select with [FlexCache](https://www.netapp.com/us/info/what-is-flex-cache.aspx)
     - SMB (hybrid cloud, read-write):
       - NetApp FlexCache (ONTAP Select 9.8+)
-      - [NetApp Global File Cache](https://cloud.netapp.com/global-file-cache) running as edge node in Microsoft Windows VM, with core file service running in public cloud (Cloud Volumes ONTAP or Cloud Volumes Service). As indicated, you don't need ONTAP Select on NetApp HCI for this one
-    - S3 - use ONTAP S3; this is recommended for small object stores (container registry, source code, etc.), use something like StorageGRID for large data and pre-compressed content (videos, compressed logs)
+    - S3 - use Versity S3 Gateway or Silo
 - Example 2: any modern OS with NFS, SMB or S3 service
 
 ### CLI, API, SDK Resources
@@ -534,6 +533,7 @@ There are several ways to integrate:
 - Automation scripts for PowerShell can be found in the scripts folder of this repo; catalog feature could be created by inserting metadata into a DB such as SQL Express or PostgreSQL, but it may be easier to simply log to Elasticsearch
 - [This post](https://blog.scaleoutsean.com/2023/08/30/monitoring-solidfire-clone-and-backup-jobs.html) is a summary of options for monitoring of backup and restore jobs for the built in backup feature
 - Example of sending backup job metrics to [InfluxDB](https://blog.scaleoutsean.com/2024/04/24/netapp-solidfire-monitor-backup-influx-grafana-11.html)
+- What does **NOT** work: Versity S3 Gateway 1.12.0 supports only the SigV2 authentication and the outdated Boto 3 in SolidFire 12.5 (likely later, too) uses V2. Current (December 2026) Silo still supports V2.
 
 #### VM and Bare Metal workloads
 
