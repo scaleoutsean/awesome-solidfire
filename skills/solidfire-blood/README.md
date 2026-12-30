@@ -21,3 +21,5 @@ Account: demo (ID: 1)
 ```
 
 Run the offline tests with `blood test` after fetching the TOML dependency.
+
+`curl` is used because Blood's TLS cryptography hasn't been audited. External modules such as `tls` cannot be used (`tls` does not support TLSv1.2 which is the highest version I can get on Solidfire Demo VM 12.5) unless you place a [reverse API proxy](https://github.com/scaleoutsean/pqss-postquantum-solidfire-santricty) in front of the SolidFire MVIP.
