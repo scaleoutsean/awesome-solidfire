@@ -17,7 +17,8 @@
       - [Linux-related (OpenStack, KVM, Oracle VM)](#linux-related-openstack-kvm-oracle-vm)
       - [Oracle VirtualBox](#oracle-virtualbox)
       - [Virtual Desktop Infrastructure and End User Computing (VDI \& EUC)](#virtual-desktop-infrastructure-and-end-user-computing-vdi--euc)
-    - [Kubernetes and Containers](#kubernetes-and-containers)
+      - [MicroVMs](#microvms)
+    - [Containers and orchestrators (Kubernetes, Nomad)](#containers-and-orchestrators-kubernetes-nomad)
       - [Get started with SolidFire](#get-started-with-solidfire)
       - [CSI Provisioners](#csi-provisioners)
       - [SolidFire Operator for Kubernetes](#solidfire-operator-for-kubernetes)
@@ -29,7 +30,7 @@
       - [Google Anthos](#google-anthos)
       - [Docker CE and Mirantis Kubernetes Engine (MKE)](#docker-ce-and-mirantis-kubernetes-engine-mke)
       - [Platform9 Managed Kubernetes (PMK)](#platform9-managed-kubernetes-pmk)
-      - [VMware Photon 4.0](#vmware-photon-40)
+      - [VMware Photon 4](#vmware-photon-4)
       - [KubeVirt (and OCPv)](#kubevirt-and-ocpv)
       - [HashiCorp Nomad](#hashicorp-nomad)
     - [File-sharing (NFS, SMB)](#file-sharing-nfs-smb)
@@ -39,7 +40,7 @@
       - [CLI](#cli)
       - [SolidFire/Element Software Development Kits (SDKs)](#solidfireelement-software-development-kits-sdks)
     - [Automation](#automation)
-      - [Model Context Protocol](#model-context-protocol)
+      - [Model Context Protocol (MCP)](#model-context-protocol-mcp)
       - [Automation and Configuration Tools and Frameworks](#automation-and-configuration-tools-and-frameworks)
     - [Alerting, Monitoring, Telemetry](#alerting-monitoring-telemetry)
       - [ActiveIQ](#activeiq)
@@ -52,7 +53,7 @@
       - [Graphite - HCI Collector v0.7.x](#graphite---hci-collector-v07x)
       - [Prometheus - solidfire-exporter](#prometheus---solidfire-exporter)
       - [Telegraf](#telegraf)
-      - [Prometheus - NetApp Trident metrics](#prometheus---netapp-trident-metrics)
+      - [Prometheus - CSI metrics](#prometheus---csi-metrics)
       - [Icinga and Nagios](#icinga-and-nagios)
       - [SNMP and SolidFire MIBs](#snmp-and-solidfire-mibs)
       - [Splunk](#splunk)
@@ -66,7 +67,7 @@
     - [Backup and Restore](#backup-and-restore)
       - [Built-in backup to S3](#built-in-backup-to-s3)
       - [VM and Bare Metal workloads](#vm-and-bare-metal-workloads)
-      - [Trident CSI with `solidfire-san` back-end](#trident-csi-with-solidfire-san-back-end)
+      - [CSI](#csi)
     - [Security](#security)
     - [Encryption](#encryption)
       - [Post-Quantum Cryptography](#post-quantum-cryptography)
@@ -90,6 +91,7 @@
     - [Workloads](#workloads)
     - [Storage Services](#storage-services)
     - [DevOps](#devops)
+    - [AI software factories](#ai-software-factories)
     - [iSCSI](#iscsi)
     - [Networking](#networking)
   - [License and Trademarks](#license-and-trademarks)
@@ -238,7 +240,12 @@ SolidFire clusters with six or more nodes can use Protection Domains, by spreadi
 - [Citrix Virtual Desktop and Virtual Apps](https://docs.netapp.com/us-en/hci-solutions/citrix_executive_summary.html)
 - [Hybrid Cloud VDI with NetApp Virtual Desktop Service](https://docs.netapp.com/us-en/hci-solutions/hcvdivds_netapp_virtual_desktop_service_overview.html) - works with NetApp Global File Cache (GFC) for SMB
 
-### Kubernetes and Containers
+#### MicroVMs
+
+- This is usually Firecracker-based VMs, but there's no special "solution" for micro VMs, it's "like KVM, but smaller". SolidFire is likely the best NetApp array for these use cases in AI
+- I recommend Hashicorp Nomad, SolidFire CSI (especially with Btrfs) and SolidFire MCP Server for this. Check out these two SolidFire projects on this page
+
+### Containers and orchestrators (Kubernetes, Nomad)
 
 #### Get started with SolidFire
 
@@ -250,11 +257,11 @@ SolidFire clusters with six or more nodes can use Protection Domains, by spreadi
 
 - [SolidFire CSI](https://github.com/scaleoutsean/solidfire-csi) targets Kubernetes 1.34+ and self-sufficient Kubernetes users. See the [introductory blog post](https://blog.scaleoutsean.com/2026/03/06/solidfire-csi-driver.html) to understand what it does differently and why. It was developed and tested on vanilla Kubernetes, Talos Linux and k0rdent k0s. Unless you have OpenStack (and use Cinder CSI) or run OpenShift, you should probably evaluate this one even if you don't end up using it. "Migration" from (and to) NetApp Trident CSI is trivial; Trident CSI has volume import feature, while SolidFire CSI is stateless (there's no concept of "import", just create static PVCs from Trident volumes after you remove Trident CSI). It should be better for users with DR/BC configurations in which Trident can handle fail-over but struggles with fail-back.
 - OpenStack users may be able to [use SolidFire with Cinder CSI Plugin for Kubernetes](https://github.com/kubernetes/cloud-provider-openstack/blob/master/docs/cinder-csi-plugin/using-cinder-csi-plugin.md) - a demo and notes can be found [here](https://blog.scaleoutsean.com/2022/03/02/openstack-solidfire-part-2.html).
-- [NetApp Trident](https://github.com/NetApp/trident) - CSI-compatible dynamic volume provisioner for container platforms (Docker, Kubernetes, Red Hat OpenShift, Rancher RKE and others). Lacks support for some CSI features that SolidFire CSI has.
+- [NetApp Trident CSI](https://github.com/NetApp/trident) - CSI-compatible dynamic volume provisioner for container platforms (Docker, Kubernetes, Red Hat OpenShift, Rancher RKE and others). Lacks support for some CSI features that SolidFire CSI has.
 
 #### SolidFire Operator for Kubernetes
 
-- It hasn't been built, but it can be built. One such toy attempt can be found [here](https://github.com/scaleoutsean/solidfire-operator)
+- It hasn't been built, but it can be built. One such toy attempt can be found [here](https://github.com/scaleoutsean/solidfire-operator). With MCP, there's less incentive to do that. Also, no one ever asked
 - It is recommended to use it to automate configuration of things SolidFire that Trident CSI doesn't touch. Or, even better, use SolidFire CSI and avoid operator bloat
 
 #### Talos Linux 
@@ -295,7 +302,7 @@ SolidFire clusters with six or more nodes can use Protection Domains, by spreadi
 
 - See [here](https://blog.scaleoutsean.com/2022/03/31/platform-managed-kubernetes-pmk-on-prem-solidfire.html) with Trident v22.01, for example
 
-#### VMware Photon 4.0
+#### VMware Photon 4
 
 - Photon comes with iSCSI SRPMs which can be built and made to [work with SolidFire](https://blog.scaleoutsean.com/2022/03/11/vmware-photon-iscsi-solidfire.html)
 
@@ -307,9 +314,11 @@ SolidFire clusters with six or more nodes can use Protection Domains, by spreadi
 
 #### HashiCorp Nomad 
 
-- Nomad can schedule services with Docker using static host volumes backed by SolidFire. I also got it to work with Trident Docker Volume Plugin. If the VM gets its HA from hypervisor, this may be a way to get HA for these Docker workloads. See [this](https://blog.scaleoutsean.com/2022/03/23/nomad-solidfire-hostpath-volumes.html) for additional details
-- LXC-style containers may be able to work on host volumes (static provisioning) as well
-- Trident CSI cannot work with Nomad CSI, but Cinder CSI might (needs testing). If you're a Nomad/SolidFire user, you're welcome to try [SolidFire CSI](https://github.com/scaleoutsean/solidfire-csi) with Nomad and submit a bug report to the SolidFire CSI repository if it doesn't work
+- Since Jan 1, 2027, Hashicorp Nomad can work with SolidFire CSI. 
+- Separately:
+  - Nomad can schedule services with Docker using static host volumes backed by SolidFire. I also got it to work with Trident Docker Volume Plugin. If the VM gets its HA from hypervisor, this may be a way to get HA for these Docker workloads. See [this](https://blog.scaleoutsean.com/2022/03/23/nomad-solidfire-hostpath-volumes.html) for additional details
+  - LXC-style containers may be able to work on host volumes (static provisioning) as well
+  - Trident CSI cannot work with Nomad CSI, but Cinder CSI might (needs testing). If you're a Nomad/SolidFire user, you're welcome to try [SolidFire CSI](https://github.com/scaleoutsean/solidfire-csi) with Nomad and submit a bug report to the SolidFire CSI repository if it doesn't work
 
 ### File-sharing (NFS, SMB)
 
@@ -326,10 +335,11 @@ SolidFire clusters with six or more nodes can use Protection Domains, by spreadi
 
 #### API
 
-- SolidFire has versioned API which means you can run your "old" automation scripts against an older API endpoint of your choosing (e.g. API endpoint version 8.0 is still available and works (as of 12.2) despite SolidFire 8 no longer being supported)
+- SolidFire has a versioned API which means you can run your "old" automation scripts against an older API endpoint of your choosing (e.g. API endpoint version 8.0 is still available and works (as of 12.2) despite SolidFire 8 no longer being supported)
 - SolidFire / Element Software API Reference Guide:
   - HTML: [v12.9](https://docs.netapp.com/us-en/element-software/api/index.html)
-  - [Get the Postman collections here](https://github.com/solidfire/postman)
+  - [Get the Postman collections here](https://github.com/solidfire/postman) (unmaintained since 12.7)
+- See [SKILLS](./skills/README.md) for a getting started with the SolidFire API
 
 #### API Gateways
 
@@ -358,8 +368,9 @@ SolidFire clusters with six or more nodes can use Protection Domains, by spreadi
 
 - Postman JSON [collection](https://github.com/solidfire/postman) for Element software
 
-#### Model Context Protocol
+#### Model Context Protocol (MCP)
 
+- [SolidFire MCP Server](https://github.com/scaleoutsean/solidfire-mcp-server) gives you the foundation to build an MCP server you want. It's functional as-is, but most importantly it lets you add whatever tools you want without starting over. In local (stdio) mode it not only works with SolidFire, but can query [SolidFire Collector](https://github.com/scaleoutsean/sfc)'s metrics database to analyze historic performance of volumes including SolidFire CSI volumes. You can also use it for on-demand backup to S3. Agents or users in software factory environments can use its copy/clone tool to quickly create on-demand clones for new workspaces. There is no telemetry or "phone home".
 - [MCP](https://modelcontextprotocol.io/introduction) lets you develop MCP for SolidFire in minutes using [Python](https://github.com/modelcontextprotocol/python-sdk?tab=readme-ov-file). [This blog post](https://blog.scaleoutsean.com/2025/05/20/get-started-with-netapp-solidfire-mcp-server.html) has a simple example
 
 #### Automation and Configuration Tools and Frameworks
@@ -438,7 +449,7 @@ SolidFire clusters with six or more nodes can use Protection Domains, by spreadi
   - PowerShell script that gathers volume metrics and outputs them in InfluxDB v1 line format can be found in the scripts directory (see Scripts, below)
 - Telegraf supports InfluxDB input; see Scripts below for a simple PowerShell script that can output SolidFire volume metrics in the InfluxDB format for pick up by Telegraf
 
-#### Prometheus - NetApp Trident metrics
+#### Prometheus - CSI metrics
 
 - SolidFire
   - use SolidFire Exporter (link above)
@@ -533,6 +544,7 @@ There are several ways to integrate:
 - Automation scripts for PowerShell can be found in the scripts folder of this repo; catalog feature could be created by inserting metadata into a DB such as SQL Express or PostgreSQL, but it may be easier to simply log to Elasticsearch
 - [This post](https://blog.scaleoutsean.com/2023/08/30/monitoring-solidfire-clone-and-backup-jobs.html) is a summary of options for monitoring of backup and restore jobs for the built in backup feature
 - Example of sending backup job metrics to [InfluxDB](https://blog.scaleoutsean.com/2024/04/24/netapp-solidfire-monitor-backup-influx-grafana-11.html)
+- SolidFire MCP Server has a tool that lets you backup a volume to S3. You could copy (use `uncompressed` format) a volume to S3 (SigV2) and restore it to Digital Ocean with a loop that `dd`s segments to an empty volume.
 - What does **NOT** work: Versity S3 Gateway 1.12.0 supports only the SigV2 authentication and the outdated Boto 3 in SolidFire 12.5 (likely later, too) uses V2. Current (December 2026) Silo still supports V2.
 
 #### VM and Bare Metal workloads
@@ -545,7 +557,7 @@ There are several ways to integrate:
 - Open-source integrations for non-CSI environments (Borg, Duplicati, Restic, Borg, Kopia, etc.)
   - Snapshot, clone and mount SolidFire volumes, then use a backup utility to replicate clone to backup storage (E-Series, etc.) or S3 (NetApp StorageGRID, AWS S3, MinIO, Wasabi, etc.)
     - Video demo with [Duplicati](https://youtu.be/wP8nAgFo8og)
-    - An implementation with Restic written in PowerShell can be found in my [SolidBackup repository](https://www.github.com/scaleoutsean/solidbackup); with extremely simple modifications I was able to [apply the concept to backup SolidFire clones to Minio](https://blog.scaleoutsean.com/2021/06/18/solidbackup-with-alternative-backup-clients)
+    - An implementation with Restic written in PowerShell can be found in my [SolidBackup repository](https://www.github.com/scaleoutsean/solidbackup); with extremely simple modifications I was able to [apply the concept to backup SolidFire clones to Minio](https://blog.scaleoutsean.com/2021/06/18/solidbackup-with-alternative-backup-clients) and Silo
     - [SimpleBackups](https://simplebackups.com/server-backup/) can be used to backup cloned & mounted volumes from a SolidBackup server
   - Kubernetes users can use Velero, VolSync and such (see below)
 - You can also replicate volumes to, and then backup replicas from, ONTAP which becomes attractive with large backup jobs: set up SolidFire SnapMirror to ONTAP and backup the destination volume on ONTAP. When you have to backup a 20TB database on HCI, you're better off backing it up with NetApp HCI replicated to ONTAP than directly from HCI (either NetApp or any other)
@@ -555,8 +567,9 @@ There are several ways to integrate:
     - SolidFire SRA for VMware SRM
     - Some of the backup offerings mentioned above provide functionality similar to VMware SRM
 
-#### Trident CSI with `solidfire-san` back-end
+#### CSI 
 
+- This includes Trident CSI with `solidfire-san` back-end and **SolidFire CSI**, my alternative CSI driver. It also includes Kubernetes and Hashicorp Nomad
 - Whatever non-standard stuff you want to do, having a mapping of Kubernetes-to-Trident-to-SolidFire could be nice to have! There's a script in the scripts folder, and a post about that [here](https://blog.scaleoutsean.com/2024/06/01/pvc-volume-relationships-in-solidfire-trident-part-1.html). For SolidFire CSI, use the state export script from the [KubeFire](https://github.com/scaleoutsean/kubefire) repository)
 - Can be backed up by creating thin clones and presenting them to a VM or container running a backup software agent (example with [Duplicacy](https://youtu.be/bvI7pgXKh6w))
 - Enterprise backup software can also backup Trident volumes. Examples in alphabetical order:
@@ -689,7 +702,7 @@ Timestamp        : 1970-01-01T00:00:00Z
 ```
 
 - Please do not confuse (storage) AccountID with the custom "owner" attribute above; large Kubernetes or Hyper-V cluster can use one AccountID for all Management OS, but volume "owners" can be many (or none, if the key is named differently or not at all used) and the latter is just a custom tag
-- In Kubernetes, Docker and other orchestrated environments, pay attention to avoid the use of the same volume attribute keys used by NetApp Trident or other software that touches storage (such as Ansible, which stuffs KV pairs with keys such as "config-mgmt" and "event-source" into Attributes)
+- In Kubernetes, Docker and other orchestrated environments, pay attention to avoid the use of the same volume attribute keys used by SolidFIre CSI or NetApp Trident CSI or other software that touches storage (such as Ansible, which stuffs KV pairs with keys such as "config-mgmt" and "event-source" into Attributes): read first, then append and write back. Leave some space for others.
 - NetApp ElementSW (SolidFire) modules for Ansible also set volume attributes since at least v20.10.0 (key names: `confg-mgmt` and `event-source`) so don't use those if you use Ansible with SolidFire and keep an eye on other objects
 
 #### Unique Object Names
@@ -787,7 +800,7 @@ If unsure, contact NetApp with any questions or ask in the [NetApp Community For
 
 Q: Does SolidFire work with my Kubernetes?
 
-A: If Trident works with it, SolidFire can too. Some K8s distributions known to work are listed in the Trident documentation, but other CSI-compatible distributions should work as well. I recommend to check out Trident [issues](https://github.com/NetApp/trident/issues) as well to see if there's anything that you care about. Note that issues and requirements change between releases, so sometimes you may be better off with an older release in which case you should check supported requirements for older Trident releases.
+A: Yes. SolidFire CSI is recommended for most use cases. If Trident CSI works with it, SolidFire can too. Some K8s distributions known to work are listed in the Trident documentation, but other CSI-compatible distributions should work as well. I recommend to check out Trident [issues](https://github.com/NetApp/trident/issues) as well to see if there's anything that you care about. Note that issues and requirements change between releases, so sometimes you may be better off with an older release in which case you should check supported requirements for older Trident releases.
 
 ### Workloads
 
@@ -860,6 +873,12 @@ Q: How do I make the creation of clone volumes faster?
 A: You probably can't, but in some workflows the following may help:
 - If you need multiple clones, it may be faster to clone one volume to two, then two, four and eight in parallel. See [this](https://blog.scaleoutsean.com/2023/08/30/monitoring-solidfire-clone-and-backup-jobs.html#faster-multiple-clones-from-a-single-volume)
 - Depending on your use case, you may be able to pre-create clones and use them on-demand as explained in [this post](https://blog.scaleoutsean.com/2023/11/22/genai-with-netapp-solidfire.html)
+
+### AI software factories
+
+- These can use SolidFire without knowing, but if you want to optimize, I recommend Hashicorp Nomad with SolidFire CSI. The same thing I recommended half a decade ago. Avoid the complexity of Kubernetes unless you're locked in.
+- What's the benefit? It takes several seconds to clone and provision the cloned volume for a new agent workspace. Or slightly longer, if you use SolidFire MCP Server and can wait for it to clone the volume for you. The neat thing about MCP is agents can choose when and what to clone, meaning they can clone in advance, or not at all. This has YOLO elements in it, but you can limit this to a single tenant. If you want to optimize, this is what you need to do.
+- SolidFire MCP Server also lets agents or users backup workspace volumes to S3. Restores from S3 aren't included on purpose, as those may need adult supervision. Another cool thing is SolidFire CSI supports Btrfs, which means in many cases you can use the same volume and just work with Btrfs sub-volumes (which can be snapshot, etc.).
 
 ### iSCSI
 
